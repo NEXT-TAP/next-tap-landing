@@ -106,10 +106,8 @@ bdi{unicode-bidi:isolate}
 /* who */
 .who{background:#fff;color:var(--ink)}
 .who ul{list-style:none;padding:0;margin-top:30px}
-.who li{display:grid;grid-template-columns:.8fr 1.6fr auto;gap:8px 32px;align-items:center;border-top:2px solid var(--ink);padding:20px 0}
+.who li{display:grid;grid-template-columns:.8fr 1.6fr;gap:8px 32px;align-items:center;border-top:2px solid var(--ink);padding:20px 0}
 .who li:last-child{border-bottom:2px solid var(--ink)}
-.who button{font:inherit;font-weight:900;color:var(--deep);background:none;border:0;border-bottom:3px solid currentColor;padding:8px 0 4px;min-height:44px;cursor:pointer}
-.who button:hover{color:var(--violet)}
 
 /* compare */
 .cmp{background:var(--ink2)}
@@ -141,29 +139,11 @@ bdi{unicode-bidi:isolate}
 .order li::before{content:counter(n);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--deep);font-weight:900;font-size:26px;line-height:1;margin-bottom:14px}
 .order b{display:block;font-weight:900;font-size:24px;line-height:1.45}
 
-/* ready message */
-.msg{background:#4510C4;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
-.msg .pick{margin:8px 0 0}
-.msg .pick input:checked+span{background:#fff;border-color:#fff;color:var(--deep)}
-.msg fieldset{border:0;padding:0;margin-top:22px}
-.msg legend,.msg .lab{font-weight:700;display:block}
-.row{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:22px}
-.step{display:flex;align-items:center;gap:6px;direction:ltr;margin-top:8px}
-.step button{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:900 26px/1 Cairo,sans-serif;cursor:pointer}
-.step button:hover{background:rgb(255 255 255/.16)}
-.msg input[type=number],.msg input[type=text]{font:700 19px Cairo,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:14px;min-height:50px;padding:4px 16px 7px}
-.msg input[type=number]{width:84px;text-align:center;-moz-appearance:textfield;appearance:textfield}
-.msg input::-webkit-inner-spin-button{-webkit-appearance:none}
-.msg input[type=text]{width:min(100%,230px);margin-top:8px;display:block}
-.bub{background:#fff;color:var(--ink);border-radius:26px 26px 26px 6px;padding:20px 24px 24px;font-weight:700;font-size:20px;white-space:pre-line;overflow-wrap:anywhere}
-.msg .btn{width:100%;margin-top:18px}
-.msg .how{font-size:16px;margin-top:12px;min-height:3.4em}
-
 /* wholesale */
 .bulk{background:var(--silver);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,6vw,88px)}
 .bulk img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;background:var(--ink)}
 .bulk p{max-width:34em;margin:10px 0 24px}
-.bulk .btn,.bulk button{background:var(--ink);border:0;font-family:inherit;cursor:pointer}
+.bulk .btn{background:var(--ink)}
 .bulk .btn:hover{background:#2B2933}
 
 /* questions */
@@ -190,12 +170,11 @@ footer a{color:#fff;padding:10px 0}
   .hero p{margin:10px auto 20px}
   .clip{height:118vw;max-height:640px;margin-top:-18px}
   .clip video{object-position:50% 52%}
-  .real,.try,.msg,.bulk{grid-template-columns:1fr}
+  .real,.try,.bulk{grid-template-columns:1fr}
   .real video{width:min(84%,340px)}
   .try>div:first-child{order:-1}
   .try .view{width:min(80%,320px)}
   .who li{grid-template-columns:1fr;gap:2px}
-  .who button{justify-self:start}
   .keys{grid-template-columns:1fr;gap:8px;background:radial-gradient(ellipse 110% 45% at 50% 30%,var(--a),var(--b))}
   .spin{order:-1}
   .turn{width:min(100%,380px)}
@@ -257,7 +236,7 @@ footer a{color:#fff;padding:10px 0}
         <label><input type="radio" name="net" value="custom"><span>اللوغو ديالك</span></label>
       </fieldset>
       <p class="note" id="note" aria-live="polite">كيحل الپاج ديال إنستغرام ديالك نيشان.</p>
-      <a class="btn" id="want" href="#msg">بغيت هادا</a>
+      <a class="btn" id="want" href="https://ig.me/m/_next_tap_">بغيت هادا</a>
     </div>
   </section>
 
@@ -282,7 +261,7 @@ footer a{color:#fff;padding:10px 0}
         <label><input type="radio" name="ink" value="own" checked><span>الألوان ديالو</span></label>
       </fieldset>
       <p class="say" id="say" aria-live="polite">اللوغو كيبقى فالتيليفون ديالك، ما كيتصيفط لحتى بلاصة.</p>
-      <div class="acts" style="margin-top:14px"><a class="btn" id="wantlogo" href="#msg" hidden>بغيت هادا</a></div>
+      <div class="acts" style="margin-top:14px"><a class="btn" id="wantlogo" href="https://ig.me/m/_next_tap_" hidden>بغيت هادا</a></div>
     </div>
   </section>
 
@@ -301,10 +280,10 @@ footer a{color:#fff;padding:10px 0}
   <section class="band who">
     <h2>شنو يصلاح ليك؟</h2>
     <ul>
-      <li><h3>قهوة ولا مطعم</h3><p>ستاند المنيو فكل طبلة، وستاند <bdi>Google Reviews</bdi> حدا لاكيس.</p><button data-go="ستاند المنيو" data-shop="قهوة/مطعم">وجّد الميساج</button></li>
-      <li><h3>حلاق ولا صالون</h3><p>بورط كلي <bdi>Instagram</bdi> باش الكليان يشوفو الخدمة ديالك ويتبعوك.</p><button data-go="بورط كلي Instagram" data-shop="حلاق/صالون">وجّد الميساج</button></li>
-      <li><h3>حانوت ولا بوتيك</h3><p>بورط كلي <bdi>TikTok</bdi> ولا <bdi>Facebook</bdi>، وستاند التقييم فالكونطوار.</p><button data-go="بورط كلي TikTok" data-shop="حانوت/بوتيك">وجّد الميساج</button></li>
-      <li><h3>شركة ولا پروجي</h3><p>بورط كلي باللوغو ديالك، ليك وللفريق ديالك ولا كادو للكليان.</p><button data-go="بورط كلي باللوغو ديالي" data-shop="شركة">وجّد الميساج</button></li>
+      <li><h3>قهوة ولا مطعم</h3><p>ستاند المنيو فكل طبلة، وستاند <bdi>Google Reviews</bdi> حدا لاكيس.</p></li>
+      <li><h3>حلاق ولا صالون</h3><p>بورط كلي <bdi>Instagram</bdi> باش الكليان يشوفو الخدمة ديالك ويتبعوك.</p></li>
+      <li><h3>حانوت ولا بوتيك</h3><p>بورط كلي <bdi>TikTok</bdi> ولا <bdi>Facebook</bdi>، وستاند التقييم فالكونطوار.</p></li>
+      <li><h3>شركة ولا پروجي</h3><p>بورط كلي باللوغو ديالك، ليك وللفريق ديالك ولا كادو للكليان.</p></li>
     </ul>
   </section>
 
@@ -334,41 +313,16 @@ footer a{color:#fff;padding:10px 0}
   <section class="band order">
     <h2>كيفاش تكوموندي</h2>
     <ol>
-      <li><b>صيفط لينا ميساج</b><span>گول لينا شمن منتوج بغيتي وفين خاصو يدّي الكليان.</span></li>
+      <li><b>صيفط لينا ميساج</b><span>گول لينا شمن منتوج بغيتي وشحال من وحدة.</span></li>
       <li><b>كنتفاهمو على الديزاين</b><span>صيفط اللوغو ديالك، ولا ختار موديل ديالنا.</span></li>
       <li><b>كيوصلك وكتخلص</b><span>قرّب التيليفون وجرّبو.</span></li>
     </ol>
   </section>
 
-  <section class="band msg" id="msg">
-    <div>
-      <h2>وجّد الميساج ديالك</h2>
-      <fieldset><legend>شنو بغيتي؟</legend>
-        <div class="pick" id="what">
-          <label><input type="radio" name="what" value="بورط كلي Instagram" checked><span>بورط كلي <bdi>Instagram</bdi></span></label>
-          <label><input type="radio" name="what" value="بورط كلي Facebook"><span>بورط كلي <bdi>Facebook</bdi></span></label>
-          <label><input type="radio" name="what" value="بورط كلي TikTok"><span>بورط كلي <bdi>TikTok</bdi></span></label>
-          <label><input type="radio" name="what" value="ستاند Google Reviews"><span>ستاند <bdi>Google Reviews</bdi></span></label>
-          <label><input type="radio" name="what" value="ستاند المنيو"><span>ستاند المنيو</span></label>
-          <label><input type="radio" name="what" value="بورط كلي باللوغو ديالي"><span>بورط كلي باللوغو ديالي</span></label>
-        </div>
-      </fieldset>
-      <div class="row">
-        <div><label class="lab" for="qty">شحال من وحدة؟</label><div class="step"><button type="button" id="less" aria-label="نقص">−</button><input type="number" id="qty" min="1" max="9999" value="1" inputmode="numeric"><button type="button" id="more" aria-label="زيد">+</button></div></div>
-        <div><label class="lab" for="city">المدينة</label><input type="text" id="city" maxlength="40" autocomplete="address-level2"></div>
-      </div>
-    </div>
-    <div>
-      <div class="bub" id="bub" aria-live="polite"></div>
-      <a class="btn white" id="send" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>صيفطو فإنستغرام</a>
-      <p class="how">إلا ما لقيتيش الميساج مكتوب فإنستغرام، ورّك مطوّل ودير «لصق».</p>
-    </div>
-  </section>
-
   <section class="band bulk">
     <img src="img/bulk.webp" width="1080" height="1080" loading="lazy" alt="بزاف ديال البورط كلي: إنستغرام، فايسبوك وتيكتوك">
     <div><h2>بغيتي الكمية؟</h2><p>عندك بزاف ديال المحلات، ولا بغيتي تعاود تبيع؟ صيفط لينا شنو بغيتي وشحال من وحدة.</p>
-    <button class="btn" data-go="" data-qty="50">وجّد ميساج ديال الكمية</button></div>
+    <a class="btn" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>صيفط لينا ميساج</a></div>
   </section>
 
   <section class="band faq">
@@ -425,7 +379,7 @@ footer a{color:#fff;padding:10px 0}
     im.src = src;
     $('note').textContent = NETS[net][1];
     $('want').textContent = net === 'custom' ? 'جرّب اللوغو ديالك' : 'بغيت هادا';
-    $('want').href = net === 'custom' ? '#try' : '#msg';
+    $('want').href = net === 'custom' ? '#try' : 'https://ig.me/m/_next_tap_';
   };
   $('pick').addEventListener('change', (e) => pick(e.target.value));
   $('angle').addEventListener('input', (e) => { free = false; at = +e.target.value; show(); });
@@ -446,52 +400,10 @@ footer a{color:#fff;padding:10px 0}
   const bar = new IntersectionObserver((es) => { for (const e of es) hid.set(e.target, e.isIntersecting); $('bar').classList.toggle('on', ![...hid.values()].some(Boolean)); });
   bar.observe($('hero'));
   bar.observe($('end'));
-  bar.observe($('msg'));
 
   // real clips: loaded and played only when they are on screen
   const play = new IntersectionObserver((es) => { for (const { target: v, isIntersecting: on } of es) on && !calm ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 });
   for (const v of document.querySelectorAll('[data-play]')) { if (calm) v.controls = true; play.observe(v); }
-
-  // ---------------- ready message
-  let shop = '';
-  const count = () => Math.min(9999, Math.max(1, Math.round(+$('qty').value) || 1));
-  const write = () => {
-    const what = document.querySelector('#what :checked').value;
-    const city = $('city').value.trim();
-    const col = what.includes('باللوغو') ? `\nاللون: ${document.querySelector('#cols :checked').getAttribute('aria-label')}` : '';
-    $('bub').textContent = `سلام، بغيت ${what}\nالعدد: ${count()}${col}${shop ? `\nعندي: ${shop}` : ''}${city ? `\nالمدينة: ${city}` : ''}`;
-    // Instagram writes ?text= in the chat only in some versions of its app, so the message is also copied on click
-    $('send').href = `https://ig.me/m/_next_tap_?text=${encodeURIComponent($('bub').textContent)}`;
-  };
-  const go = (what, qty) => {
-    for (const r of document.querySelectorAll('#what input')) if (r.value === what) r.checked = true;
-    if (qty) $('qty').value = qty;
-    write();
-    $('msg').scrollIntoView();
-  };
-  $('what').addEventListener('change', write);
-  $('city').addEventListener('input', write);
-  $('qty').addEventListener('input', write);
-  $('qty').addEventListener('change', () => { $('qty').value = count(); write(); });
-  $('less').onclick = () => { $('qty').value = Math.max(1, count() - 1); write(); };
-  $('more').onclick = () => { $('qty').value = count() + 1; write(); };
-  for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => { if (b.dataset.shop) shop = b.dataset.shop; go(b.dataset.go, b.dataset.qty); };
-  $('want').addEventListener('click', () => { const n = document.querySelector('#pick :checked').value; if (n !== 'custom') go(`بورط كلي ${{ instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' }[n]}`); });
-  $('wantlogo').addEventListener('click', () => go('بورط كلي باللوغو ديالي'));
-  $('send').addEventListener('click', () => {
-    // copied at once, before the phone leaves for Instagram
-    const a = document.createElement('textarea');
-    a.value = $('bub').textContent;
-    a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
-    a.readOnly = true;
-    document.body.append(a);
-    a.select();
-    a.setSelectionRange(0, a.value.length);
-    const ok = document.execCommand('copy');
-    a.remove();
-    if (!ok) navigator.clipboard?.writeText($('bub').textContent).catch(() => {});
-  });
-  write();
 
   // ---------------- the visitor's logo on an empty keychain
   // place of the front face in img/blank-*.webp, in pixels (printed by video-studio/scripts/pack_site.py)
@@ -620,13 +532,13 @@ footer a{color:#fff;padding:10px 0}
       document.querySelector(`#ink [value=${r.plain && !r.photo ? 'white' : 'own'}]`).checked = true;
       $('filelab').textContent = 'بدّل اللوغو';
       $('keep').hidden = $('wantlogo').hidden = false;
-      wrong(r.photo ? 'هاد التصويرة فيها خلفية. لوغو بخلفية بيضا ولا شفافة كيبان حسن.' : 'هادا مثال تقريبي. حفظ التصويرة، وصيفطها لينا مع الميساج.');
+      wrong(r.photo ? 'هاد التصويرة فيها خلفية. لوغو بخلفية بيضا ولا شفافة كيبان حسن.' : 'هادا مثال تقريبي. حفظ التصويرة، وصيفطها لينا فإنستغرام.');
       draw();
       live?.spin();
     };
     img.src = url;
   });
-  $('cols').addEventListener('change', () => { draw(); write(); });
+  $('cols').addEventListener('change', draw);
   $('ink').addEventListener('change', draw);
   $('keep').onclick = () => {
     const out = cv(1080, 1350), x = out.getContext('2d'), l = x.createLinearGradient(0, 0, 1080, 1350);
