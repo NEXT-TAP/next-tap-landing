@@ -67,6 +67,58 @@ bdi{unicode-bidi:isolate}
 .turn{width:min(100%,520px);aspect-ratio:1;margin:auto;background-size:600% 500%;background-repeat:no-repeat;filter:drop-shadow(0 26px 22px rgb(7 6 11/.28))}
 .spin input{display:block;width:min(300px,80%);height:44px;margin:4px auto 0;accent-color:var(--violet);direction:ltr}
 
+/* real clip */
+.real{background:#fff;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,6vw,88px)}
+.real p{margin-top:14px;max-width:30em}
+.real ol{list-style:none;counter-reset:n;padding:0;margin-top:26px}
+.real li{counter-increment:n;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:2px solid var(--silver);font-weight:700;font-size:20px}
+.real li::before{content:counter(n);font-weight:900;font-size:26px;color:var(--deep);min-width:1em}
+.real video{width:min(100%,400px);aspect-ratio:9/14;object-fit:cover;border-radius:28px;margin-inline:auto;background:var(--ink)}
+
+/* try your logo */
+.try{--t:var(--ink);--b:#fff;background:linear-gradient(160deg,#fff,var(--silver));color:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.try p{margin:14px 0 22px;max-width:30em}
+.try canvas{display:block;width:min(100%,400px);height:auto;margin:auto;filter:drop-shadow(0 24px 22px rgb(7 6 11/.3))}
+.try .view{position:relative;width:min(100%,400px);margin:auto}
+.try .view canvas{width:100%}
+.try #live{position:absolute;inset:0;height:100%;filter:none;opacity:0;pointer-events:none;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.try #live:active{cursor:grabbing}
+.try .on #live{opacity:1;pointer-events:auto}
+.try .on #plate{visibility:hidden}
+.try .on::before{content:"";position:absolute;inset:auto 12% 1%;height:9%;background:radial-gradient(closest-side,rgb(7 6 11/.3),transparent)}
+.try .view+input{display:block;width:min(300px,80%);height:44px;margin:4px auto 0;accent-color:var(--violet);direction:ltr}
+.try .acts{display:flex;flex-wrap:wrap;gap:12px}
+.try [type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.try [type=file]:focus-visible+.btn{outline:3px solid var(--deep);outline-offset:3px}
+.try .btn{cursor:pointer}
+.line{background:none;border:2px solid currentColor;color:inherit;font:inherit;font-weight:700;border-radius:999px;min-height:58px;padding:6px 24px 9px;cursor:pointer}
+.line:hover{background:rgb(7 6 11/.08)}
+.opt{border:0;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opt legend{font-weight:700;margin-bottom:6px}
+.dot{position:relative;display:block;width:48px;height:48px}
+.dot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dot span{display:block;width:100%;height:100%;border-radius:15px;background:var(--p);border:3px solid #fff;box-shadow:0 0 0 1px #8F8B9E;pointer-events:none}
+.dot input:checked+span{box-shadow:0 0 0 4px var(--deep)}
+.dot input:focus-visible+span{outline:3px solid var(--ink);outline-offset:6px}
+.try .say{min-height:1.7em;margin:16px 0 0;font-size:15px}
+[hidden]{display:none!important}
+
+/* who */
+.who{background:#fff;color:var(--ink)}
+.who ul{list-style:none;padding:0;margin-top:30px}
+.who li{display:grid;grid-template-columns:.8fr 1.6fr auto;gap:8px 32px;align-items:center;border-top:2px solid var(--ink);padding:20px 0}
+.who li:last-child{border-bottom:2px solid var(--ink)}
+.who button{font:inherit;font-weight:900;color:var(--deep);background:none;border:0;border-bottom:3px solid currentColor;padding:8px 0 4px;min-height:44px;cursor:pointer}
+.who button:hover{color:var(--violet)}
+
+/* compare */
+.cmp{background:var(--ink2)}
+.cmp table{width:100%;border-collapse:collapse;margin-top:30px;table-layout:fixed}
+.cmp th,.cmp td{text-align:start;vertical-align:top;padding:16px 0 18px;padding-inline-end:clamp(12px,3vw,40px);border-top:1px solid #4A4658;line-height:1.55}
+.cmp thead th{border:0;font-weight:900;font-size:clamp(20px,2.6vw,30px);padding-top:0}
+.cmp tbody th{color:var(--lilac);font-weight:700;width:24%}
+.cmp thead th:first-child{width:24%}
+
 /* stands */
 .stands{display:grid;grid-template-columns:1fr 1fr}
 .stands article{position:relative;display:flex;flex-direction:column;background:var(--c)}
@@ -89,10 +141,29 @@ bdi{unicode-bidi:isolate}
 .order li::before{content:counter(n);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--deep);font-weight:900;font-size:26px;line-height:1;margin-bottom:14px}
 .order b{display:block;font-weight:900;font-size:24px;line-height:1.45}
 
+/* ready message */
+.msg{background:#4510C4;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.msg .pick{margin:8px 0 0}
+.msg .pick input:checked+span{background:#fff;border-color:#fff;color:var(--deep)}
+.msg fieldset{border:0;padding:0;margin-top:22px}
+.msg legend,.msg .lab{font-weight:700;display:block}
+.row{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:22px}
+.step{display:flex;align-items:center;gap:6px;direction:ltr;margin-top:8px}
+.step button{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:900 26px/1 Cairo,sans-serif;cursor:pointer}
+.step button:hover{background:rgb(255 255 255/.16)}
+.msg input[type=number],.msg input[type=text]{font:700 19px Cairo,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:14px;min-height:50px;padding:4px 16px 7px}
+.msg input[type=number]{width:84px;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.msg input::-webkit-inner-spin-button{-webkit-appearance:none}
+.msg input[type=text]{width:min(100%,230px);margin-top:8px;display:block}
+.bub{background:#fff;color:var(--ink);border-radius:26px 26px 26px 6px;padding:20px 24px 24px;font-weight:700;font-size:20px;white-space:pre-line;overflow-wrap:anywhere}
+.msg .btn{width:100%;margin-top:18px}
+.msg .how{font-size:16px;margin-top:12px;min-height:3.4em}
+
 /* wholesale */
-.bulk{background:var(--silver);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-block:clamp(44px,5vw,72px)}
-.bulk p{max-width:34em;margin-top:8px}
-.bulk .btn{background:var(--ink)}
+.bulk{background:var(--silver);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,6vw,88px)}
+.bulk img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;background:var(--ink)}
+.bulk p{max-width:34em;margin:10px 0 24px}
+.bulk .btn,.bulk button{background:var(--ink);border:0;font-family:inherit;cursor:pointer}
 .bulk .btn:hover{background:#2B2933}
 
 /* questions */
@@ -119,6 +190,12 @@ footer a{color:#fff;padding:10px 0}
   .hero p{margin:10px auto 20px}
   .clip{height:118vw;max-height:640px;margin-top:-18px}
   .clip video{object-position:50% 52%}
+  .real,.try,.msg,.bulk{grid-template-columns:1fr}
+  .real video{width:min(84%,340px)}
+  .try>div:first-child{order:-1}
+  .try .view{width:min(80%,320px)}
+  .who li{grid-template-columns:1fr;gap:2px}
+  .who button{justify-self:start}
   .keys{grid-template-columns:1fr;gap:8px;background:radial-gradient(ellipse 110% 45% at 50% 30%,var(--a),var(--b))}
   .spin{order:-1}
   .turn{width:min(100%,380px)}
@@ -133,7 +210,7 @@ footer a{color:#fff;padding:10px 0}
   .bar .btn{width:100%;min-height:54px}
   footer{padding-bottom:100px}
 }
-@media(max-width:520px){.facts ul{grid-template-columns:1fr}.facts li{padding:14px 0 20px}.pick span{padding-inline:16px}}
+@media(max-width:520px){.cmp table{font-size:16px}.facts ul{grid-template-columns:1fr}.facts li{padding:14px 0 20px}.pick span{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -143,7 +220,7 @@ footer a{color:#fff;padding:10px 0}
 <header class="hero" id="hero">
   <div class="top">
     <img src="img/logo.webp" width="560" height="112" alt="Next Tap">
-    <a href="#products">المنتوجات</a>
+    <a href="#keys">المنتوجات</a>
   </div>
   <div class="in">
     <div class="say">
@@ -155,8 +232,17 @@ footer a{color:#fff;padding:10px 0}
   </div>
 </header>
 
-<main id="products">
-  <section class="band keys" id="keys" data-g="light">
+<main>
+  <section class="band real">
+    <div>
+      <h2>شوفو بالصح</h2>
+      <p>هادي ماشي أنيماسيون. تيليفون عادي، وبورط كلي ديالنا.</p>
+      <ol><li>كتقرّب البورط كلي للتيليفون</li><li>الپاج كتحل بوحدها</li><li>الكليان كيتبعك</li></ol>
+    </div>
+    <video data-play src="img/tap.mp4" poster="img/tap.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="يد كتقرّب بورط كلي ديال إنستغرام لتيليفون، والپاج كتحل"></video>
+  </section>
+
+  <section class="band keys" id="keys" data-g="ink">
     <div class="spin" id="spin">
       <div class="turn" id="turn" role="img" aria-label="بورط كلي NFC"></div>
       <input type="range" id="angle" min="0" max="29" value="2" aria-label="دوّر البورط كلي">
@@ -165,13 +251,38 @@ footer a{color:#fff;padding:10px 0}
       <h2>دوّر البورط كلي بصبعك</h2>
       <p>القدّام فيه اللوغو بارز، واللور فيه علامة <bdi>NFC</bdi>. ختار شنو بغيتي فيه:</p>
       <fieldset class="pick" id="pick" aria-label="ختار البورط كلي">
-        <label><input type="radio" name="net" value="custom" checked><span>اللوغو ديالك</span></label>
-        <label><input type="radio" name="net" value="instagram"><span>Instagram</span></label>
+        <label><input type="radio" name="net" value="instagram" checked><span>Instagram</span></label>
         <label><input type="radio" name="net" value="facebook"><span>Facebook</span></label>
         <label><input type="radio" name="net" value="tiktok"><span>TikTok</span></label>
+        <label><input type="radio" name="net" value="custom"><span>اللوغو ديالك</span></label>
       </fieldset>
-      <p class="note" id="note" aria-live="polite">هنا كيجي اللوغو ديالك، بارز على الپلاستيك. ختار حتى اللون، والرابط اللي كيتحل.</p>
-      <a class="btn" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>بغيت هادا</a>
+      <p class="note" id="note" aria-live="polite">كيحل الپاج ديال إنستغرام ديالك نيشان.</p>
+      <a class="btn" id="want" href="#msg">بغيت هادا</a>
+    </div>
+  </section>
+
+  <section class="band try" id="try">
+    <div><div class="view" id="view"><canvas id="plate" width="760" height="1041" role="img" aria-label="البورط كلي باللوغو ديالك"></canvas><canvas id="live" aria-hidden="true"></canvas></div><input type="range" id="turn3d" min="-180" max="180" value="-22" aria-label="دوّر البورط كلي باللوغو ديالك" hidden></div>
+    <div>
+      <h2>جرّب اللوغو ديالك</h2>
+      <p>ختار تصويرة ديال اللوغو من التيليفون، ودوّر البورط كلي بصبعك باش تشوفو من كل جيهة.</p>
+      <div class="acts">
+        <div><input type="file" id="file" accept="image/*"><label class="btn" for="file" id="filelab">ختار اللوغو</label></div>
+        <button class="line" id="keep" hidden>حفظ التصويرة</button>
+      </div>
+      <fieldset class="opt" id="cols"><legend>لون البورط كلي</legend>
+        <label class="dot" style="--p:#6A2BFF"><input type="radio" name="col" value="violet" checked aria-label="بنفسجي"><span></span></label>
+        <label class="dot" style="--p:#1A1A1D"><input type="radio" name="col" value="black" aria-label="كحل"><span></span></label>
+        <label class="dot" style="--p:#0B34C9"><input type="radio" name="col" value="blue" aria-label="زرق"><span></span></label>
+        <label class="dot" style="--p:#F58FA0"><input type="radio" name="col" value="pink" aria-label="وردي"><span></span></label>
+        <label class="dot" style="--p:#F5B400"><input type="radio" name="col" value="yellow" aria-label="صفر"><span></span></label>
+      </fieldset>
+      <fieldset class="opt pick" id="ink" hidden style="margin-bottom:0"><legend>لون اللوغو</legend>
+        <label><input type="radio" name="ink" value="white"><span>بيض</span></label>
+        <label><input type="radio" name="ink" value="own" checked><span>الألوان ديالو</span></label>
+      </fieldset>
+      <p class="say" id="say" aria-live="polite">اللوغو كيبقى فالتيليفون ديالك، ما كيتصيفط لحتى بلاصة.</p>
+      <div class="acts" style="margin-top:14px"><a class="btn" id="wantlogo" href="#msg" hidden>بغيت هادا</a></div>
     </div>
   </section>
 
@@ -181,11 +292,34 @@ footer a{color:#fff;padding:10px 0}
       <div class="txt"><h3>ستاند <bdi>Google Reviews</bdi></h3><p>الكليان راضي؟ كيقرّب التيليفون، وكتحل ليه صفحة التقييم ديال المحل ديالك. ما كيقلّب على والو.</p></div>
     </article>
     <article class="m">
-      <img src="img/menu.webp" width="1080" height="900" loading="lazy" alt="ستاند المنيو ديال القهوة">
+      <img src="img/menu.webp" width="1080" height="900" loading="lazy" alt="ستاند المنيو فوق الطبلة">
       <div class="txt"><h3>ستاند المنيو</h3><p>المنيو كيتحل فالتيليفون ديال الكليان وهو گالس فبلاصتو. إلا تبدل المنيو، كيتبدل الرابط والستاند كيبقى هو هو.</p></div>
     </article>
   </section>
   <p class="eg">الستاندات والبورط كلي باللوغو فالتصاور أمثلة 3D. الديزاين ديالك كيتصاوب على ذوقك.</p>
+
+  <section class="band who">
+    <h2>شنو يصلاح ليك؟</h2>
+    <ul>
+      <li><h3>قهوة ولا مطعم</h3><p>ستاند المنيو فكل طبلة، وستاند <bdi>Google Reviews</bdi> حدا لاكيس.</p><button data-go="ستاند المنيو" data-shop="قهوة/مطعم">وجّد الميساج</button></li>
+      <li><h3>حلاق ولا صالون</h3><p>بورط كلي <bdi>Instagram</bdi> باش الكليان يشوفو الخدمة ديالك ويتبعوك.</p><button data-go="بورط كلي Instagram" data-shop="حلاق/صالون">وجّد الميساج</button></li>
+      <li><h3>حانوت ولا بوتيك</h3><p>بورط كلي <bdi>TikTok</bdi> ولا <bdi>Facebook</bdi>، وستاند التقييم فالكونطوار.</p><button data-go="بورط كلي TikTok" data-shop="حانوت/بوتيك">وجّد الميساج</button></li>
+      <li><h3>شركة ولا پروجي</h3><p>بورط كلي باللوغو ديالك، ليك وللفريق ديالك ولا كادو للكليان.</p><button data-go="بورط كلي باللوغو ديالي" data-shop="شركة">وجّد الميساج</button></li>
+    </ul>
+  </section>
+
+  <section class="band cmp">
+    <h2>بورط كلي ولا ستاند؟</h2>
+    <table>
+      <thead><tr><th><span hidden>-</span></th><th scope="col">بورط كلي</th><th scope="col">ستاند</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">فين كيكون</th><td>معاك، مع السوارت</td><td>فالكونطوار ولا فوق الطبلة</td></tr>
+        <tr><th scope="row">الاستعمال</th><td>نتا، كتوريه للكليان</td><td>الكليان بوحدو</td></tr>
+        <tr><th scope="row">شنو كيحل</th><td>الپاج ديالك فالريزو</td><td>المنيو ولا التقييم</td></tr>
+        <tr><th scope="row">لمن</th><td>اللي كيتحرك ويتلاقى مع الناس</td><td>اللي عندو محل كيدخلو ليه الناس</td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <section class="band facts">
     <h2>كوموندي وأنت مهني</h2>
@@ -204,12 +338,37 @@ footer a{color:#fff;padding:10px 0}
       <li><b>كنتفاهمو على الديزاين</b><span>صيفط اللوغو ديالك، ولا ختار موديل ديالنا.</span></li>
       <li><b>كيوصلك وكتخلص</b><span>قرّب التيليفون وجرّبو.</span></li>
     </ol>
-    <a class="btn white" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>صيفط لينا ميساج</a>
+  </section>
+
+  <section class="band msg" id="msg">
+    <div>
+      <h2>وجّد الميساج ديالك</h2>
+      <fieldset><legend>شنو بغيتي؟</legend>
+        <div class="pick" id="what">
+          <label><input type="radio" name="what" value="بورط كلي Instagram" checked><span>بورط كلي <bdi>Instagram</bdi></span></label>
+          <label><input type="radio" name="what" value="بورط كلي Facebook"><span>بورط كلي <bdi>Facebook</bdi></span></label>
+          <label><input type="radio" name="what" value="بورط كلي TikTok"><span>بورط كلي <bdi>TikTok</bdi></span></label>
+          <label><input type="radio" name="what" value="ستاند Google Reviews"><span>ستاند <bdi>Google Reviews</bdi></span></label>
+          <label><input type="radio" name="what" value="ستاند المنيو"><span>ستاند المنيو</span></label>
+          <label><input type="radio" name="what" value="بورط كلي باللوغو ديالي"><span>بورط كلي باللوغو ديالي</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <div><label class="lab" for="qty">شحال من وحدة؟</label><div class="step"><button type="button" id="less" aria-label="نقص">−</button><input type="number" id="qty" min="1" max="9999" value="1" inputmode="numeric"><button type="button" id="more" aria-label="زيد">+</button></div></div>
+        <div><label class="lab" for="city">المدينة</label><input type="text" id="city" maxlength="40" autocomplete="address-level2"></div>
+      </div>
+    </div>
+    <div>
+      <div class="bub" id="bub" aria-live="polite"></div>
+      <a class="btn white" id="send" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>صيفطو فإنستغرام</a>
+      <p class="how">إلا ما لقيتيش الميساج مكتوب فإنستغرام، ورّك مطوّل ودير «لصق».</p>
+    </div>
   </section>
 
   <section class="band bulk">
-    <div><h3>بغيتي الكمية؟</h3><p>عندك بزاف ديال المحلات، ولا بغيتي تعاود تبيع؟ صيفط لينا شنو بغيتي وشحال من وحدة.</p></div>
-    <a class="btn" href="https://ig.me/m/_next_tap_"><svg aria-hidden="true"><use href="#ig"/></svg>صيفط لينا الكمية</a>
+    <img src="img/bulk.webp" width="1080" height="1080" loading="lazy" alt="بزاف ديال البورط كلي: إنستغرام، فايسبوك وتيكتوك">
+    <div><h2>بغيتي الكمية؟</h2><p>عندك بزاف ديال المحلات، ولا بغيتي تعاود تبيع؟ صيفط لينا شنو بغيتي وشحال من وحدة.</p>
+    <button class="btn" data-go="" data-qty="50">وجّد ميساج ديال الكمية</button></div>
   </section>
 
   <section class="band faq">
@@ -246,7 +405,7 @@ footer a{color:#fff;padding:10px 0}
     instagram: ['ink', 'كيحل الپاج ديال إنستغرام ديالك نيشان.'],
     facebook: ['light', 'كيحل الپاج ديال فايسبوك ديالك نيشان.'],
     tiktok: ['violet', 'كيحل الپروفيل ديال تيكتوك ديالك نيشان.'],
-    custom: ['light', 'هنا كيجي اللوغو ديالك، بارز على الپلاستيك. ختار حتى اللون، والرابط اللي كيتحل.'],
+    custom: ['light', 'هنا كيجي اللوغو ديالك، بارز على الپلاستيك. جرّبو دابا بالتصويرة ديالك.'],
   };
   // one sheet per keychain: 6 x 5 views
   let at = 2, free = !calm, seen = false;
@@ -265,6 +424,8 @@ footer a{color:#fff;padding:10px 0}
     };
     im.src = src;
     $('note').textContent = NETS[net][1];
+    $('want').textContent = net === 'custom' ? 'جرّب اللوغو ديالك' : 'بغيت هادا';
+    $('want').href = net === 'custom' ? '#try' : '#msg';
   };
   $('pick').addEventListener('change', (e) => pick(e.target.value));
   $('angle').addEventListener('input', (e) => { free = false; at = +e.target.value; show(); });
@@ -285,6 +446,203 @@ footer a{color:#fff;padding:10px 0}
   const bar = new IntersectionObserver((es) => { for (const e of es) hid.set(e.target, e.isIntersecting); $('bar').classList.toggle('on', ![...hid.values()].some(Boolean)); });
   bar.observe($('hero'));
   bar.observe($('end'));
+  bar.observe($('msg'));
+
+  // real clips: loaded and played only when they are on screen
+  const play = new IntersectionObserver((es) => { for (const { target: v, isIntersecting: on } of es) on && !calm ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 });
+  for (const v of document.querySelectorAll('[data-play]')) { if (calm) v.controls = true; play.observe(v); }
+
+  // ---------------- ready message
+  let shop = '';
+  const count = () => Math.min(9999, Math.max(1, Math.round(+$('qty').value) || 1));
+  const write = () => {
+    const what = document.querySelector('#what :checked').value;
+    const city = $('city').value.trim();
+    const col = what.includes('باللوغو') ? `\nاللون: ${document.querySelector('#cols :checked').getAttribute('aria-label')}` : '';
+    $('bub').textContent = `سلام، بغيت ${what}\nالعدد: ${count()}${col}${shop ? `\nعندي: ${shop}` : ''}${city ? `\nالمدينة: ${city}` : ''}`;
+    // Instagram writes ?text= in the chat only in some versions of its app, so the message is also copied on click
+    $('send').href = `https://ig.me/m/_next_tap_?text=${encodeURIComponent($('bub').textContent)}`;
+  };
+  const go = (what, qty) => {
+    for (const r of document.querySelectorAll('#what input')) if (r.value === what) r.checked = true;
+    if (qty) $('qty').value = qty;
+    write();
+    $('msg').scrollIntoView();
+  };
+  $('what').addEventListener('change', write);
+  $('city').addEventListener('input', write);
+  $('qty').addEventListener('input', write);
+  $('qty').addEventListener('change', () => { $('qty').value = count(); write(); });
+  $('less').onclick = () => { $('qty').value = Math.max(1, count() - 1); write(); };
+  $('more').onclick = () => { $('qty').value = count() + 1; write(); };
+  for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => { if (b.dataset.shop) shop = b.dataset.shop; go(b.dataset.go, b.dataset.qty); };
+  $('want').addEventListener('click', () => { const n = document.querySelector('#pick :checked').value; if (n !== 'custom') go(`بورط كلي ${{ instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' }[n]}`); });
+  $('wantlogo').addEventListener('click', () => go('بورط كلي باللوغو ديالي'));
+  $('send').addEventListener('click', () => {
+    // copied at once, before the phone leaves for Instagram
+    const a = document.createElement('textarea');
+    a.value = $('bub').textContent;
+    a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    a.readOnly = true;
+    document.body.append(a);
+    a.select();
+    a.setSelectionRange(0, a.value.length);
+    const ok = document.execCommand('copy');
+    a.remove();
+    if (!ok) navigator.clipboard?.writeText($('bub').textContent).catch(() => {});
+  });
+  write();
+
+  // ---------------- the visitor's logo on an empty keychain
+  // place of the front face in img/blank-*.webp, in pixels (printed by video-studio/scripts/pack_site.py)
+  const LB = [85.8, 908.1], RB = [458.8, 953.8], LT = [108.3, 534.4], UP = [-25.5 * 0.2, 22.3 * 0.2];
+  const g = $('plate').getContext('2d');
+  const blanks = {};
+  const blank = (n) => (blanks[n] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `img/blank-${n}.webp`; }));
+  const cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  let logo = null; // {own, white}: the logo without its background
+  const flat = (src, col) => { const c = cv(src.width, src.height), x = c.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; };
+  const word = () => { // shown before a logo is chosen
+    const c = cv(700, 460), x = c.getContext('2d');
+    x.strokeStyle = x.fillStyle = '#fff';
+    x.lineWidth = 26; x.lineCap = 'round'; x.setLineDash([62, 62]);
+    x.beginPath(); x.roundRect(24, 24, 652, 412, 60); x.stroke();
+    x.font = '900 190px Cairo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('LOGO', 350, 238);
+    return c;
+  };
+  // the same keychain, live in 3D; the flat picture stays for saving and for phones without WebGL
+  let live = null;
+  const start3d = async () => {
+    try {
+      const { create } = await import('./logo3d.js');
+      const k = create($('live'), calm, (deg) => { $('turn3d').value = deg; $('view').classList.add('on'); $('turn3d').hidden = false; }, () => { live = null; $('view').classList.remove('on'); $('turn3d').hidden = true; });
+      live = k;
+      fill3d();
+    } catch { live = null; }
+  };
+  const fill3d = () => {
+    if (!live) return;
+    live.color(getComputedStyle(document.querySelector('#cols :checked').parentNode).getPropertyValue('--p').trim());
+    live.logo(logo ? logo[document.querySelector('#ink :checked').value] : word());
+  };
+  $('turn3d').addEventListener('input', (e) => live?.turn(+e.target.value));
+  const draw = async () => {
+    fill3d();
+    const name = document.querySelector('#cols :checked').value;
+    const base = await blank(name);
+    if (document.querySelector('#cols :checked').value !== name) return;
+    const art = logo ? logo[document.querySelector('#ink :checked').value] : word();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, 760, 1041);
+    g.drawImage(base, 0, 0);
+    // one unit of the face = 1; the hole is in the top right corner, so the logo sits a little lower
+    const k = Math.min(1.5 / art.width, 1.22 / art.height), w = art.width * k, h = art.height * k;
+    const ax = (RB[0] - LB[0]) / 1.4, ay = (RB[1] - LB[1]) / 1.4, bx = (LT[0] - LB[0]) / 1.4, by = (LT[1] - LB[1]) / 1.4;
+    const cx = LB[0] + 0.7 * (ax + bx), cy = LB[1] + 0.7 * (ay + by);
+    const put = (im, lift) => { g.setTransform(ax, ay, -bx, -by, cx - 0.1 * bx + UP[0] * lift, cy - 0.1 * by + UP[1] * lift); g.drawImage(im, -w / 2, -h / 2, w, h); };
+    const side = cv(art.width, art.height), s = side.getContext('2d');
+    s.drawImage(art, 0, 0);
+    s.globalCompositeOperation = 'source-atop';
+    s.fillStyle = 'rgb(20 16 40/.42)';
+    s.fillRect(0, 0, side.width, side.height);
+    g.shadowColor = 'rgb(0 0 0/.45)'; g.shadowBlur = 16; g.shadowOffsetX = -6; g.shadowOffsetY = 12;
+    put(side, 0);
+    g.shadowColor = 'transparent';
+    for (let i = 0.15; i < 1; i += 0.15) put(side, i); // thickness
+    const top = cv(art.width, art.height), x = top.getContext('2d');
+    x.drawImage(art, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    const l = x.createLinearGradient(0, 0, top.width, top.height);
+    l.addColorStop(0, 'rgb(255 255 255/.16)'); l.addColorStop(0.5, 'rgb(255 255 255/0)'); l.addColorStop(1, 'rgb(20 10 50/.16)');
+    x.fillStyle = l; x.fillRect(0, 0, top.width, top.height);
+    put(top, 1);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  };
+
+  const cut = (img) => {
+    const iw = img.naturalWidth || 600, ih = img.naturalHeight || 600, k = Math.min(1, 640 / Math.max(iw, ih));
+    const c = cv(Math.max(1, Math.round(iw * k)), Math.max(1, Math.round(ih * k))), x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0, c.width, c.height);
+    const { width: W, height: H } = c, d = x.getImageData(0, 0, W, H), p = d.data, n = W * H;
+    let clear = 0;
+    for (let i = 3; i < p.length; i += 4) if (p[i] < 40) clear++;
+    const seeThrough = clear > n * 0.02;
+    let photo = false;
+    const soft = new Uint8ClampedArray(n).fill(255); // how far each pixel is from the background colour
+    if (!seeThrough) {
+      const edge = [];
+      for (let i = 0; i < W; i++) edge.push(i, (H - 1) * W + i);
+      for (let j = 0; j < H; j++) edge.push(j * W, j * W + W - 1);
+      const mid = [0, 1, 2].map((ch) => edge.map((e) => p[e * 4 + ch]).sort((a, b) => a - b)[edge.length >> 1]);
+      const far = (e) => Math.hypot(p[e * 4] - mid[0], p[e * 4 + 1] - mid[1], p[e * 4 + 2] - mid[2]);
+      photo = edge.filter((e) => far(e) > 60).length > edge.length * 0.3;
+      if (!photo) {
+        for (let i = 0; i < n; i++) soft[i] = (far(i) - 22) * 5;
+      }
+    }
+    // own colours: only the background that touches the border goes away
+    const own = new Uint8Array(n).fill(1);
+    if (!seeThrough && !photo) {
+      const q = [];
+      const add = (i) => { if (own[i] && soft[i] < 255) { own[i] = 0; q.push(i); } };
+      for (let i = 0; i < W; i++) { add(i); add((H - 1) * W + i); }
+      for (let j = 0; j < H; j++) { add(j * W); add(j * W + W - 1); }
+      while (q.length) { const i = q.pop(), u = i % W; if (soft[i] > 0) continue; if (u) add(i - 1); if (u < W - 1) add(i + 1); if (i >= W) add(i - W); if (i < n - W) add(i + W); }
+    }
+    let x0 = W, y0 = H, x1 = -1, y1 = -1, sat = 0, seen = 0;
+    const white = new ImageData(W, H);
+    for (let i = 0; i < n; i++) {
+      const o = i * 4, al = seeThrough || photo ? p[o + 3] : soft[i];
+      white.data[o] = white.data[o + 1] = white.data[o + 2] = 248;
+      white.data[o + 3] = al;
+      if (al > 128) { sat += Math.max(p[o], p[o + 1], p[o + 2]) - Math.min(p[o], p[o + 1], p[o + 2]); seen++; }
+      if (!own[i]) p[o + 3] = soft[i];
+      if (p[o + 3] > 60) { const u = i % W, v = (i / W) | 0; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+    }
+    if (x1 < x0 || seen < 20) return null;
+    const trim = (data) => { const f = cv(W, H); f.getContext('2d').putImageData(data, 0, 0); const r = cv(x1 - x0 + 1, y1 - y0 + 1); r.getContext('2d').drawImage(f, -x0, -y0); return r; };
+    return { own: trim(d), white: trim(white), photo, plain: sat / seen < 34 };
+  };
+  const wrong = (m) => { $('say').textContent = m; };
+  $('file').addEventListener('change', () => {
+    const f = $('file').files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); wrong('ما قدرناش نحلو هاد التصويرة. جرّب PNG ولا JPG.'); };
+    img.onload = () => {
+      const r = cut(img);
+      URL.revokeObjectURL(url);
+      $('file').value = '';
+      if (!r) return wrong('ما بان حتى لوغو فهاد التصويرة. جرّب وحدة خرى.');
+      logo = r;
+      $('ink').hidden = r.photo;
+      document.querySelector(`#ink [value=${r.plain && !r.photo ? 'white' : 'own'}]`).checked = true;
+      $('filelab').textContent = 'بدّل اللوغو';
+      $('keep').hidden = $('wantlogo').hidden = false;
+      wrong(r.photo ? 'هاد التصويرة فيها خلفية. لوغو بخلفية بيضا ولا شفافة كيبان حسن.' : 'هادا مثال تقريبي. حفظ التصويرة، وصيفطها لينا مع الميساج.');
+      draw();
+      live?.spin();
+    };
+    img.src = url;
+  });
+  $('cols').addEventListener('change', () => { draw(); write(); });
+  $('ink').addEventListener('change', draw);
+  $('keep').onclick = () => {
+    const out = cv(1080, 1350), x = out.getContext('2d'), l = x.createLinearGradient(0, 0, 1080, 1350);
+    l.addColorStop(0, '#fff'); l.addColorStop(1, '#C6C3D4');
+    x.fillStyle = l; x.fillRect(0, 0, 1080, 1350);
+    x.drawImage($('plate'), 120, 100, 840, 1151);
+    out.toBlob(async (b) => {
+      const f = new File([b], 'next-tap-logo.png', { type: 'image/png' });
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: f.name });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+  };
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); document.fonts.load('900 190px Cairo', 'LOGO').then(draw, draw).then(start3d); } }, { rootMargin: '900px' });
+  near.observe($('try'));
 }
 </script>
 </body>
